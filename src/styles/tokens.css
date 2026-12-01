@@ -1,0 +1,62 @@
+/* Hallmark · shape: stepped long-scroll, 9 sections · genre: modern-minimal · theme: custom · job: buy (B2B/B2G enquiry, hire-like) · idea: "Червона сходинка з логотипа Maestro — шлях обладнання від запиту до сервісу; сторінка зібрана сходинками, кожна наступна — наступний крок повного циклу" · vibe: "clinical, engineered, decisive, Ukrainian B2G"
+ * paper: #F3F4F6 · accent: #D5383D · display: Fixel Display · body: IBM Plex Sans · hero: 7/5 asymmetry, large H1 left with one sentence, request button and phone with hours; right a red stepped field bleeding off the right edge with the client's operating lamp hanging from its top; a row of five rising cycle steps below · nav: sticky bar, logo left, 5 anchors with sliding red step marker, phone + request button + UA/RU right; mobile details menu + bottom contact bar · footer: dark ink surface in four link columns (directions, company pages, contacts, socials) beside the white client logo, pages as future links, contacts, confirmed socials, legal entity · imagery: client photos · signature: red stepped line from the logo running through hero steps, directions grid, cycle stairs and the red top step of contacts
+ * axes: cool-paper/grotesk-display/brand-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (only 5 cut-out product photos), solved with typographic tiles that carry real subcategories instead of filler photos */
+/* Hallmark · waive 3 · .cycle a, .step: red top + left rule · the two edges draw one continuous stair line from the client's stepped logo (concept.md signature), not a card side-stripe */
+/* Hallmark · waive 23 · .hero__field, .contacts · posture committed: red is declared construction (concept.md §5 Look · акцент, gate 23 note in палітра) */
+/* Hallmark · answer F4 · .btn--light exists only on the red contacts field, where a red button would vanish; the page keeps one filled red primary */
+/* Hallmark · answer 59 · nine content sections are fixed by concept.md (veon-concept sections) and each carries a client fact; hero and footer included makes eleven landmarks, not padding */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md). Tokens come only from design/concept.md (veon-concept). */
+:root {
+  /* Palette (concept.md §8) */
+  --color-bg: #F3F4F6;
+  --color-surface: #FCFCFD;
+  --color-text: #1B1838;
+  --color-muted: #55526B;
+  --color-accent: #D5383D;
+  --color-accent-strong: #B5262C;
+  --color-border: #D9DAE1;
+  --color-dark: #1B1838;
+  --color-on-dark: #FCFCFD;
+  --color-accent-ink: #FCFCFD;
+  --color-focus: #1B1838;
+  --color-focus-inverse: #FCFCFD;
+  --color-on-dark-muted: #D9DAE1;
+
+  /* Type */
+  --font-display: "Fixel Display", "Fixel Display Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-28: 1.75rem;
+  --fs-44: clamp(2rem, 1.4rem + 2.2vw, 2.75rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.2vw, 5.5rem);
+  --fs-doc: clamp(1.3125rem, 1rem + 1vw, 2rem);
+  --lh-h1: 1.02;
+  --lh-h2: 1.08;
+  --lh-h3: 1.2;
+  --lh-body: 1.6;
+  --measure: 65ch;
+
+  /* Space (4/8 scale) */
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px;
+  --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px; --s-160: 160px;
+  --step: 32px;            /* stair step: 32 px phone, 64 px desktop */
+  --pad: 16px;             /* page gutter: 16 / 20 / 24 */
+  --space: var(--pad);
+  --container: 1320px;
+  --header-h: 60px;
+  --bar-h: 56px;
+
+  /* Shape and motion */
+  --radius: 4px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-build: 700ms;
+  --dur-fast: 120ms;
+  --dur-hover: 200ms;
+  --dur-marker: 250ms;
+}
+@media (min-width: 481px) { :root { --pad: 20px; } }
+@media (min-width: 1024px) { :root { --pad: 24px; --step: 64px; --header-h: 72px; } }

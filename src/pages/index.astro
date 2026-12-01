@@ -1,0 +1,326 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Pic from "../components/Pic.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import images from "../data/images.json";
+import "../styles/fonts.css";
+import "../styles/site.css";
+import fixel700 from "../assets/fonts/fixel-display-700.woff2?url";
+import { phones, mailtoKp, hours, hoursFull, email, address, messengers, socials, note } from "../data/site";
+
+const title = "Медичне обладнання для лікарень і клінік — Maestro medical, Київ";
+const description = "Офіційний дистриб'ютор медичного обладнання: 9 напрямів, 70 виробників. Документи для закупівлі й Prozorro, доставка по Україні, монтаж і сервіс у Києві.";
+const cycle = [
+  { label: "Підбір", href: "#directions" },
+  { label: "Документи", href: "#documents" },
+  { label: "Поставка", href: "#process" },
+  { label: "Монтаж", href: "#process" },
+  { label: "Сервіс", href: "#service" },
+];
+type Dir = { name: string; pic?: "headlight" | "uretero" | "videoset" | "ent"; alt?: string; subs: string[] };
+const dirs: Dir[] = [
+  { name: "Хірургічне обладнання", pic: "headlight", alt: "Налобний медичний освітлювач", subs: ["Операційні столи", "Операційні хірургічні лампи", "Стерилізаційне обладнання", "Електрохірургічні апарати", "Медичні лазери", "Аспіратори"] },
+  { name: "Урологічне обладнання", pic: "uretero", alt: "Уретероскоп", subs: ["Гнучкі уретерореноскопи", "Гольмієві лазери", "Літотриптори", "Цистоскопи", "Розхідні матеріали для урології"] },
+  { name: "Ендоскопічне обладнання", pic: "videoset", alt: "Ендоскопічна відеосистема: камера й освітлювач", subs: ["Гнучкі ендоскопи", "Жорсткі ендоскопи", "Ендоскопічні відеосистеми", "Ендоскопічні інструменти"] },
+  { name: "Реанімаційне обладнання", subs: ["ШВЛ апарати", "CPAP апарати", "Відеоларингоскопи", "Кисневі концентратори", "Шприцеві та інфузійні насоси"] },
+  { name: "Медичні меблі", subs: ["Медичні візки", "Медичні крісла", "Функціональні ліжка", "Медичні кушетки", "Штативи для інфузій"] },
+  { name: "ЛОР обладнання", pic: "ent", alt: "Гнучкий ЛОР-ендоскоп", subs: ["Синускопи", "Гнучкі ЛОР ендоскопи", "ЛОР крісла", "ЛОР-комбайни", "Отоскопи"] },
+  { name: "Дерматологічне обладнання", subs: ["Дерматоскопи", "Лампи Вуда", "Кріодеструктори", "Офтальмоскопи"] },
+  { name: "Гінекологічне обладнання", subs: ["Гінекологічні крісла", "Акушерські ліжка", "Гістероскопи"] },
+  { name: "Фізіотерапевтичне обладнання", subs: ["Тракційні столи", "Реабілітаційне обладнання", "Апарати ударно-хвильової терапії", "Озонотерапія"] },
+];
+const steps = [
+  { title: "Підбір", items: ["Консультація з вибору обладнання під кабінет чи відділення", "Статті-огляди обладнання в блозі"] },
+  { title: "Документи", items: ["Рахунок, договір, сертифікати й реєстраційні посвідчення", "Готуємо заздалегідь і передаємо разом з обладнанням"], link: { href: "#documents", label: "Перелік документів" } },
+  { title: "Поставка", items: ["1–3 робочі дні по Україні, 24 області", "Нова пошта, власний транспорт для великогабаритного обладнання, самовивіз зі складу в Києві"] },
+  { title: "Монтаж", items: ["Занесення, монтаж, підключення, пусконалагодження і калібрування «під ключ»", "Інструктаж лікарів і медсестер", "Передача з актом і гарантійним талоном"] },
+  { title: "Сервіс", items: ["Гарантія виробника 12–24 місяці", "ТО і ремонт у власному сервісному центрі в Києві"], link: { href: "#service", label: "Про сервіс" } },
+];
+const docsList = [
+  "Рахунок-фактура",
+  "Видаткова накладна",
+  "Договір постачання (за потреби)",
+  "Гарантійний талон виробника",
+  "Паспорт виробу / технічна документація",
+  "Сертифікати відповідності та реєстраційні посвідчення",
+  "Інструкція з експлуатації українською",
+];
+const service = [
+  { b: "Реагування на заявки 24/7", s: "Заявки приймаємо цілодобово" },
+  { b: "Виїзд інженера за 1 день*", s: "Діагностика й ремонт на місці" },
+  { b: "Оригінальні запчастини", s: "Для ремонту" },
+  { b: "Регулярне ТО", s: "Планове обслуговування" },
+  { b: "Підмінний фонд", s: "Обладнання на час ремонту" },
+  { b: "Навчання персоналу", s: "Інструктаж лікарів і медсестер" },
+];
+const brands = ["4A SURGICALS", "Alton", "Beacon", "BEYOND", "Bimedcryo", "Biosys", "CareVision", "CH", "CLEBER", "Comvimed", "Confort", "Cook", "COPPER", "Curaway", "Dimed", "Doctor Lamp", "Dornier", "EDAN", "ERSAN3", "Foras Medical", "Grit", "Hugemed", "Iboolo", "Incelermedikal", "Innovex", "Invita medical", "KAF", "Kenmak", "KlasMedical", "Lafomed", "LiNA medical", "Lumenis", "Macrolux", "Mcube", "MDK Med", "MediOne", "Mednetic", "Medtecx", "Meissa", "Menovex", "METKO", "MIA MEDICAL", "Microport", "Mixta", "Mplent", "Namrol", "Oruba", "OVIEW", "Pergo", "Potent", "Pusen", "Quanta System", "Rainhome", "Raykeen", "Reborn", "REDPINE", "SAIKANG", "Salutem Ozon", "Schroder", "Suode", "Trustmed", "Tuyou", "Urocure", "Uzman", "Uzumcu", "VIONYX", "VITALITAET", "Wellman", "Wesee Meditech", "Zenva"];
+const pages = ["Про компанію", "Доставка", "Оплата", "Сервіс", "Для дилерів", "Виробники", "Блог", "Акції", "Політика конфіденційності"];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={fixel700} as="font" type="font/woff2" crossorigin data-rec="R-S02" />
+    <meta name="theme-color" content="#FCFCFD" />
+  </Fragment>
+  <Header slot="header" />
+
+  <section id="hero" class="hero" data-rec="R-001,GA-R005,MA-R007">
+    <div class="hero__grid container">
+      <div class="hero__text">
+        <h1>Медичне обладнання для лікарень і клінік&nbsp;— від підбору до сервісу</h1>
+        <p class="hero__lead">Офіційний дистриб'ютор для державних і приватних закладів по всій Україні: підберемо, підготуємо документи, доставимо, змонтуємо й обслуговуватимемо.</p>
+        <div class="hero__acts">
+          <a class="btn btn--primary btn--lg" href={mailtoKp} data-rec="R-003">Надіслати запит на КП</a>
+          <div class="hero__call"><a class="tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a><span>{hours}</span></div>
+        </div>
+      </div>
+      <div class="hero__stage">
+        <div class="hero__field" aria-hidden="true"></div>
+        <Pic name="lamp" class="hero__lamp" priority rec="R-S05,R-S06"
+          alt="Стельова операційна лампа з чотирма світловими блоками"
+          sizes="(min-width: 1440px) 380px, (min-width: 1024px) 22vw, (min-width: 768px) 170px, 124px" />
+      </div>
+    </div>
+    <ol class="cycle container" aria-label="Повний цикл роботи">
+      {cycle.map((c, i) => <li style={`--i:${i}`}><a href={c.href} data-v={`0${i + 1}`}>{c.label}</a></li>)}
+    </ol>
+  </section>
+
+  <section id="directions" class="sec sec--after-hero" data-rec="R-008,R-009">
+    <div class="container">
+      <div class="section-head">
+        <h2>Дев'ять напрямів обладнання</h2>
+        <p>Від операційної до кабінету фізіотерапії: усі напрями каталогу на одному екрані.</p>
+      </div>
+      <ul class="dirs">
+        {dirs.map((d, i) => (
+          <li class:list={["dir", { "dir--text": !d.pic }]} style={`--col:${i % 3}`}>
+            {d.pic && <Pic name={d.pic} alt={d.alt ?? ""} class="dir__pic" sizes="(min-width: 1024px) 240px, 88px" />}
+            <h3><FutureLink note={note}>{d.name}</FutureLink></h3>
+            <details data-dir-list open>
+              <summary>Що в розділі</summary>
+              <ul>{d.subs.map((x) => <li>{x}</li>)}</ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <div class="dirs__more">
+        <FutureLink note={note} class="dirs__sale">Фінальний розпродаж</FutureLink>
+        <FutureLink note={note}>Усі 70 виробників</FutureLink>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="sec" data-rec="R-004">
+    <div class="container">
+      <div class="section-head">
+        <h2>Повний цикл: від підбору до сервісу</h2>
+        <p>Один постачальник на весь шлях обладнання: від першого запиту до обслуговування після гарантії.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((st, i) => (
+          <li class="step" data-reveal data-v={`0${i + 1}`} style={`--i:${i};--reveal-delay:${i * 80}ms`}>
+            <h3>{st.title}</h3>
+            <ul>{st.items.map((x) => <li>{x}</li>)}</ul>
+            {st.link && <a href={st.link.href}>{st.link.label}</a>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="documents" class="sec" data-rec="R-005">
+    <div class="container docs">
+      <div class="docs__main">
+        <div class="section-head">
+          <h2>Документи й оплата</h2>
+        </div>
+        <p class="docs__intro">Повний пакет документів на кожну поставку: готуємо заздалегідь і передаємо разом з обладнанням.</p>
+        <ol class="docs__list">
+          {docsList.map((d, i) => <li data-v={`0${i + 1}`}>{d}</li>)}
+        </ol>
+      </div>
+      <div class="docs__side">
+        <div class="pay">
+          <h3>Оплата</h3>
+          <ul>
+            <li>Безготівково на IBAN, ми платники ПДВ</li>
+            <li>Передоплата, часткова оплата або оплата за фактом поставки — за домовленістю</li>
+            <li>Беремо участь у процедурах Prozorro</li>
+          </ul>
+        </div>
+        <div class="ask" data-rec="R-003">
+          <h3>Що вказати в запиті</h3>
+          <ol>
+            <li>Обладнання або модель</li>
+            <li>Кількість</li>
+            <li>Назва закладу і місто</li>
+            <li>Форма закупівлі: пряма чи Prozorro</li>
+            <li>Телефон для зв'язку</li>
+          </ol>
+          <a class="btn btn--primary" href={mailtoKp}>Надіслати запит на КП</a>
+          <small>Лист відкриється з готовим шаблоном. Для рахунку додайте реквізити закладу.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="sec service on-dark" data-rec="R-006">
+    <div class="container service__grid">
+      <div class="service__lead">
+        <h2>Сервіс і гарантія</h2>
+        <p class="service__claim" style="margin-top:var(--s-32)">Гарантія виробника 12–24 місяці<span>Власний сервісний центр у Києві.</span></p>
+      </div>
+      <div class="service__body">
+        <ul class="service__list">
+          {service.map((x) => <li><b>{x.b}</b><span>{x.s}</span></li>)}
+        </ul>
+        <p class="service__note">* Умови виїзду інженера уточнюйте в менеджера.</p>
+        <div class="service__acts">
+          <a class="tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a>
+          <div class="msgr">
+            {messengers.map((m) => <a href={m.href} target="_blank" rel="noopener"><Icon name={m.icon} />{m.name}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brands" class="sec">
+    <div class="container">
+      <div class="section-head">
+        <h2>Виробники</h2>
+        <p>70 виробників медичного обладнання в асортименті.</p>
+      </div>
+      <ul class="brands__wall" aria-label="Виробники в асортименті">
+        {brands.map((b) => <li>{b}</li>)}
+      </ul>
+      <p class="brands__more"><FutureLink note={note}>Усі 70 виробників</FutureLink></p>
+    </div>
+  </section>
+
+  <section id="knowledge" class="sec">
+    <div class="container">
+      <div class="section-head">
+        <h2>Статті для закладів</h2>
+        <p>Огляди обладнання й поради з оснащення кабінетів у блозі Maestro medical.</p>
+      </div>
+      <div class="posts">
+        <article class="post post--big">
+          <Pic name="fizio" class="post__pic" alt="Кабінет фізіотерапії з фітболом і килимком" sizes="(min-width: 1024px) 760px, 100vw" />
+          <h3><FutureLink note={note}>Як обладнати кабінет фізіотерапії: перелік апаратів і вимоги до приміщення</FutureLink></h3>
+        </article>
+        <article class="post post--small">
+          <Pic name="biopsy" class="post__pic" alt="Лікарка оглядає пацієнта ендоскопом" sizes="(min-width: 1024px) 430px, 100vw" />
+          <h3><FutureLink note={note}>Гаряча біопсія в ендоскопії: інструменти, техніка і застосування</FutureLink></h3>
+        </article>
+      </div>
+      <p class="posts__more"><FutureLink note={note}>Усі статті блогу</FutureLink></p>
+    </div>
+  </section>
+
+  <section id="dealers" class="sec" data-rec="R-010">
+    <div class="container">
+      <div class="dealers__band">
+        <div class="dealers__text">
+          <h2>Для дилерів</h2>
+          <p>Торговельним організаціям, що продають медичне обладнання, пропонуємо партнерські умови на весь асортимент.</p>
+          <ul class="dealers__list">
+            <li>Партнерські ціни</li>
+            <li>Дропшипінг</li>
+            <li>Фіксація проєктів</li>
+            <li>Продукт-тренінги</li>
+          </ul>
+        </div>
+        <div class="dealers__acts">
+          <FutureLink note={note}>Умови для дилерів</FutureLink>
+          <a class="tel" href={`tel:${phones[1].tel}`}>{phones[1].label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="contacts on-accent" data-rec="R-003">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2>Запит і контакти</h2>
+        <p class="contacts__lead">Опишіть обладнання, кількість і заклад: підготуємо комерційну пропозицію або рахунок.</p>
+        <a class="btn btn--light" href={mailtoKp}>Надіслати запит на КП</a>
+      </div>
+      <div class="contacts__info">
+        <dl>
+          <div>
+            <dt>Телефони</dt>
+            <dd class="contacts__phones">
+              <a class="tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a>
+              <span class="sep">або</span>
+              <a class="tel" href={`tel:${phones[1].tel}`}>{phones[1].label}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Месенджери</dt>
+            <dd class="msgr">{messengers.map((m) => <a href={m.href} target="_blank" rel="noopener"><Icon name={m.icon} />{m.name}</a>)}</dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href={`mailto:${email}`}>{email}</a></dd>
+          </div>
+          <div>
+            <dt>Графік</dt>
+            <dd>{hoursFull}</dd>
+          </div>
+          <div>
+            <dt>Головний офіс</dt>
+            <dd>{address}. Перед візитом зателефонуйте.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="footer">
+    <footer class="ftr on-dark">
+      <div class="container">
+        <div class="ftr__grid">
+          <div>
+            <a class="ftr__logo" href="#top"><img src={images.logoWhite.src} width={images.logoWhite.width} height={images.logoWhite.height} alt="Maestro medical — на початок сторінки" loading="lazy" /></a>
+          </div>
+          <div>
+            <h2>Напрями</h2>
+            <ul>
+              {dirs.map((d) => <li><FutureLink note={note}>{d.name}</FutureLink></li>)}
+              <li><FutureLink note={note}>Фінальний розпродаж</FutureLink></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Компанія</h2>
+            <ul>{pages.map((x) => <li><FutureLink note={note}>{x}</FutureLink></li>)}</ul>
+          </div>
+          <div>
+            <h2>Контакти</h2>
+            <ul>
+              {phones.map((p) => <li><a class="tel" href={`tel:${p.tel}`}>{p.label}</a></li>)}
+              <li><a href={`mailto:${email}`}>{email}</a></li>
+              {messengers.map((m) => <li><a href={m.href} target="_blank" rel="noopener">{m.name}</a></li>)}
+              <li>{hours}</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Соцмережі</h2>
+            <ul data-rec="SM-R009">{socials.map((x) => <li><a href={x.href} target="_blank" rel="noopener">{x.name}</a></li>)}</ul>
+          </div>
+        </div>
+        <div class="ftr__legal">
+          <span>ТОВ «МАЕСТРО МЕДІКАЛ», ЄДРПОУ 43326504</span>
+          <span>{address}</span>
+        </div>
+      </div>
+    </footer>
+    <nav class="bar" aria-label="Зв'язок" data-rec="R-002,MA-R008">
+      <a href={`tel:${phones[0].tel}`}><Icon name="phone" />Подзвонити</a>
+      {messengers.map((m) => <a href={m.href} target="_blank" rel="noopener"><Icon name={m.icon} />{m.name}</a>)}
+    </nav>
+  </Fragment>
+</Base>
+<script src="../scripts/page.ts"></script>

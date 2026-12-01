@@ -1,0 +1,18 @@
+---
+// <picture> from src/data/images.json (AVIF + WebP, srcset). Paths are relative (demo is published under a sub-folder).
+import images from "../data/images.json";
+type Src = { src: string; w: number };
+type Entry = { width: number; height: number; sources: { avif: Src[]; webp: Src[] } };
+interface Props { name: keyof typeof images; alt: string; sizes: string; class?: string; priority?: boolean; rec?: string; }
+const { name, alt, sizes, class: cls, priority = false, rec } = Astro.props;
+const e = images[name] as unknown as Entry;
+const set = (list: Src[]) => list.map((s) => `${s.src} ${s.w}w`).join(", ");
+const fallback = e.sources.webp[e.sources.webp.length - 1];
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set(e.sources.avif)} sizes={sizes} />
+  <source type="image/webp" srcset={set(e.sources.webp)} sizes={sizes} />
+  <img src={fallback.src} width={e.width} height={e.height} alt={alt} sizes={sizes}
+    loading={priority ? "eager" : "lazy"} decoding={priority ? "sync" : "async"}
+    fetchpriority={priority ? "high" : undefined} data-rec={rec} />
+</picture>

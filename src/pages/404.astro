@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/fonts.css";
+import "../styles/site.css";
+import { phones, email } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — Maestro medical" description="Такої сторінки немає. Перейдіть на головну Maestro medical.">
+  <section class="sec">
+    <div class="container" style="display:grid;gap:var(--s-24)">
+      <h1>Сторінку не знайдено</h1>
+      <p class="muted">Можливо, адреса змінилася. Почніть з головної або зв'яжіться з нами.</p>
+      <p><a class="btn btn--primary" href="./">На головну</a></p>
+      <p><a class="tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a></p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+  </section>
+</Base>

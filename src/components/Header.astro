@@ -1,0 +1,47 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import images from "../data/images.json";
+import { phones, mailtoKp, messengers, note } from "../data/site";
+const links = [
+  { href: "#directions", label: "Напрями" },
+  { href: "#process", label: "Як працюємо" },
+  { href: "#documents", label: "Документи й оплата" },
+  { href: "#service", label: "Сервіс" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-rec="R-S03,R-S04,GA-R009">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top">
+      <img src={images.logo.src} width={images.logo.width} height={images.logo.height} alt="Maestro medical — на початок сторінки" data-rec="R-S06" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи головної">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <span class="hdr__marker" aria-hidden="true"></span>
+    </nav>
+    <div class="hdr__acts">
+      <a class="hdr__phone tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a>
+      <a class="btn btn--primary btn--sm hdr__cta" href={mailtoKp} data-rec="R-003">Запит КП</a>
+      <span class="hdr__lang"><span aria-current="true">UA</span><FutureLink note={note}>RU</FutureLink></span>
+      <details class="mnav">
+        <summary aria-label="Меню розділів і контактів">Меню</summary>
+        <div class="mnav__panel">
+          <nav aria-label="Розділи головної (мобільне меню)">
+            <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </nav>
+          <div class="mnav__contacts">
+            <a class="tel" href={`tel:${phones[0].tel}`}>{phones[0].label}</a>
+            <span class="muted">або</span>
+            <a class="tel" href={`tel:${phones[1].tel}`}>{phones[1].label}</a>
+            <div class="mnav__msgr msgr">
+              {messengers.map((m) => <a href={m.href} target="_blank" rel="noopener"><Icon name={m.icon} />{m.name}</a>)}
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

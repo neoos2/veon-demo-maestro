@@ -1,0 +1,218 @@
+{
+  "lamp": {
+    "width": 481,
+    "height": 568,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/lamp-240.avif",
+          "w": 240
+        },
+        {
+          "src": "img/lamp-400.avif",
+          "w": 400
+        },
+        {
+          "src": "img/lamp-481.avif",
+          "w": 481
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/lamp-240.webp",
+          "w": 240
+        },
+        {
+          "src": "img/lamp-400.webp",
+          "w": 400
+        },
+        {
+          "src": "img/lamp-481.webp",
+          "w": 481
+        }
+      ]
+    }
+  },
+  "headlight": {
+    "width": 613,
+    "height": 396,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/headlight-240.avif",
+          "w": 240
+        },
+        {
+          "src": "img/headlight-480.avif",
+          "w": 480
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/headlight-240.webp",
+          "w": 240
+        },
+        {
+          "src": "img/headlight-480.webp",
+          "w": 480
+        }
+      ]
+    }
+  },
+  "uretero": {
+    "width": 749,
+    "height": 746,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/uretero-240.avif",
+          "w": 240
+        },
+        {
+          "src": "img/uretero-480.avif",
+          "w": 480
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/uretero-240.webp",
+          "w": 240
+        },
+        {
+          "src": "img/uretero-480.webp",
+          "w": 480
+        }
+      ]
+    }
+  },
+  "videoset": {
+    "width": 621,
+    "height": 483,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/videoset-240.avif",
+          "w": 240
+        },
+        {
+          "src": "img/videoset-480.avif",
+          "w": 480
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/videoset-240.webp",
+          "w": 240
+        },
+        {
+          "src": "img/videoset-480.webp",
+          "w": 480
+        }
+      ]
+    }
+  },
+  "ent": {
+    "width": 664,
+    "height": 500,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/ent-240.avif",
+          "w": 240
+        },
+        {
+          "src": "img/ent-480.avif",
+          "w": 480
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/ent-240.webp",
+          "w": 240
+        },
+        {
+          "src": "img/ent-480.webp",
+          "w": 480
+        }
+      ]
+    }
+  },
+  "fizio": {
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/fizio-600.avif",
+          "w": 600
+        },
+        {
+          "src": "img/fizio-900.avif",
+          "w": 900
+        },
+        {
+          "src": "img/fizio-1200.avif",
+          "w": 1200
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/fizio-600.webp",
+          "w": 600
+        },
+        {
+          "src": "img/fizio-900.webp",
+          "w": 900
+        },
+        {
+          "src": "img/fizio-1200.webp",
+          "w": 1200
+        }
+      ]
+    }
+  },
+  "biopsy": {
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "src": "img/biopsy-600.avif",
+          "w": 600
+        },
+        {
+          "src": "img/biopsy-900.avif",
+          "w": 900
+        },
+        {
+          "src": "img/biopsy-1200.avif",
+          "w": 1200
+        }
+      ],
+      "webp": [
+        {
+          "src": "img/biopsy-600.webp",
+          "w": 600
+        },
+        {
+          "src": "img/biopsy-900.webp",
+          "w": 900
+        },
+        {
+          "src": "img/biopsy-1200.webp",
+          "w": 1200
+        }
+      ]
+    }
+  },
+  "logo": {
+    "width": 256,
+    "height": 60,
+    "src": "img/logo.png"
+  },
+  "logoWhite": {
+    "width": 143,
+    "height": 60,
+    "src": "img/logoWhite.png"
+  }
+}
